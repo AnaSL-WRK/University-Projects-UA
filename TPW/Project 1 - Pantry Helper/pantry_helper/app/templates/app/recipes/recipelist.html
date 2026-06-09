@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Recipes | Pantry Helper{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Recipes</span>
+        <h1>Recipes</h1>
+        <p class="page-subtitle">Browse available recipes and open each one to compare against your pantry.</p>
+    </div>
+
+    <div class="page-actions">
+        {% if perms.app.view_suggested_recipes %}
+            <a href="{% url 'app:suggested_recipes' %}" class="btn">View suggested recipes</a>
+        {% endif %}
+
+        {% if can_add_recipe %}
+            <a href="{% url 'app:recipe_new' %}" class="btn btn-secondary">Create recipe</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if recipes %}
+    <div class="card-grid card-grid-2">
+        {% for recipe in recipes %}
+            <article class="card">
+                <div class="tag-row">
+                    {% if recipe.author %}
+                        <span class="tag tag-muted">{{ recipe.author }}</span>
+                    {% else %}
+                        <span class="tag tag-muted">Recipe</span>
+                    {% endif %}
+                </div>
+
+                <h3 style="margin-top: 0.9rem;">{{ recipe.name }}</h3>
+
+                <div class="page-actions" style="margin-top: 1rem;">
+                    <a href="{% url 'app:recipe_detail' recipe.id %}" class="btn btn-secondary">Open recipe</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="card empty-state">
+        <h2>No recipes available.</h2>
+        <p class="page-subtitle">Load or create recipes first.</p>
+    </section>
+{% endif %}
+{% endblock %}

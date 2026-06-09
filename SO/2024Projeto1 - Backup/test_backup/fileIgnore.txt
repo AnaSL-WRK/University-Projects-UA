@@ -1,0 +1,4 @@
+file1.txt
+file with spaces.txt
+subdir_file.txt
+large_file.dat

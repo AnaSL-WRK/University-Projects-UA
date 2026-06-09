@@ -1,0 +1,7 @@
+{
+    "files.associations": {
+        "elapsed_time.h": "c",
+        "stdio.h": "c",
+        "math.h": "c"
+    }
+}

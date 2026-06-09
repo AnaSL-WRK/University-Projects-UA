@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Registo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header>
+  <h1>GimmeSport</h1>
+  <p class="subtitle">Para o atleta Part-Time</p>
+</header>
+
+<main>
+  <section class="search-section">
+    <h2>Criar nova conta</h2>
+    <p>Cria a tua conta para reservar e disponibilizar equipamento desportivo.</p>
+  </section>
+
+  <section class="results-section">
+    <div class="auth-card">
+      <form id="register-form" class="auth-form">
+        <div class="form-row">
+          <label for="reg-name">Nome</label>
+          <input id="reg-name" name="name" type="text" required />
+        </div>
+
+        <div class="form-row">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="email" type="email" required />
+        </div>
+
+        <div class="form-row">
+          <label for="reg-password">Password</label>
+          <input id="reg-password" name="password" type="password" required />
+        </div>
+
+        <div class="form-row">
+          <label for="reg-password2">Confirmar Password</label>
+          <input id="reg-password2" name="password2" type="password" required />
+        </div>
+
+        <fieldset class="auth-roles">
+          <legend>Tipo de utilizador</legend>
+          <label>
+            <input type="checkbox" id="reg-owner" />
+            Quero disponibilizar equipamento (Owner)
+          </label>
+          <label>
+            <input type="checkbox" id="reg-renter" />
+            Quero alugar equipamento (Renter)
+          </label>
+        </fieldset>
+
+        <button type="submit" class="primary-btn auth-btn">
+          Criar conta
+        </button>
+      </form>
+
+      <p id="register-message" class="auth-message"></p>
+
+      <p class="auth-switch">
+        Já tens conta?
+        <a href="login.html">Faz login aqui</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/register.js"></script>
+</body>
+</html>

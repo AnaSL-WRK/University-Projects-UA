@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Área do Owner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Área do Owner</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+
+
+    <!--NOTIFICAÇÕES -->
+      <div class="notif-wrapper">
+        <button id="notif-bell" class="notif-bell" type="button" aria-label="Notificações">
+          🔔
+          <span id="notif-count" class="notif-count hidden">0</span>
+        </button>
+
+        <div id="notif-dropdown" class="notif-dropdown hidden">
+          <div class="notif-dropdown-header">
+            <span>Notificações</span>
+            <button id="notif-mark-all" type="button" class="notif-mark-all">
+              Marcar todas como lidas
+            </button>
+          </div>
+          <div id="notif-list" class="notif-list">
+          </div>
+        </div>
+      </div>
+
+  </div>
+</header>
+
+<main>
+  <section class="search-section">
+    <a href="owner_items.html" class="back-link">← Voltar aos meus equipamentos</a>
+  </section>
+
+  <section class="results-section">
+    <!-- título que vamos mudar por JS -->
+    <h2 id="owner-form-title">Criar novo equipamento</h2>
+
+    <form id="new-item-form" class="new-item-form">
+      <div class="form-row">
+        <label>Nome</label>
+        <input type="text" name="name" required minlength="2" />
+      </div>
+
+      <div class="form-row">
+        <label>Categoria</label>
+        <select name="category" required id="owner-category-select"></select>
+      </div>
+
+      <div class="form-row">
+        <label>Preço / hora (€)</label>
+        <input type="number" name="hourRate" step="0.01" min="0.01" required />
+      </div>
+
+      <div class="form-row">
+        <label>Distrito</label>
+        <select name="district" required id="owner-district-select"></select>
+      </div>
+
+      <div class="form-row">
+        <label>Marca</label>
+        <input type="text" name="brand" />
+      </div>
+
+      <div class="form-row">
+        <label>Modelo</label>
+        <input type="text" name="model" />
+      </div>
+
+      <div class="form-row">
+        <label>Tamanho</label>
+        <input type="text" name="size" />
+      </div>
+
+      <div class="form-row">
+        <label>Estado</label>
+        <select name="condition" id="owner-condition-select"></select>
+      </div>
+
+      <div class="form-row">
+        <label>Disponibilidade</label>
+        <select name="availabilityStatus" id="owner-availability-select"></select>
+      </div>
+
+      <div class="form-row form-row-full">
+        <label>Descrição</label>
+        <textarea name="description" required rows="3"></textarea>
+      </div>
+
+      <!-- owner fixo por agora -->
+      <input type="hidden" name="ownerId" value="1" />
+
+      <div class="form-row form-row-full">
+        <label>Imagens</label>
+        <input type="file" id="image-input" name="images" multiple accept="image/*" />
+        <div id="image-preview-list" class="image-preview-list"></div>
+      </div>
+
+      <button type="submit" id="owner-submit-btn">Criar equipamento</button>
+    </form>
+
+    <div id="new-item-status" class="status"></div>
+  </section>
+</main>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/owner.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Detalhe do Equipamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Para o atleta Part-Time</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+
+
+    <!--NOTIFICAÇÕES -->
+      <div class="notif-wrapper">
+        <button id="notif-bell" class="notif-bell" type="button" aria-label="Notificações">
+          🔔
+          <span id="notif-count" class="notif-count hidden">0</span>
+        </button>
+
+        <div id="notif-dropdown" class="notif-dropdown hidden">
+          <div class="notif-dropdown-header">
+            <span>Notificações</span>
+            <button id="notif-mark-all" type="button" class="notif-mark-all">
+              Marcar todas como lidas
+            </button>
+          </div>
+          <div id="notif-list" class="notif-list">
+          </div>
+        </div>
+      </div>
+
+  </div>
+</header>
+
+<main>
+  <section class="search-section">
+    <a href="index.html" class="back-link">← Voltar à pesquisa</a>
+  </section>
+
+  <section class="results-section">
+    <div id="item-details">
+      <p>A carregar o equipamento...</p>
+    </div>
+
+  </section>
+</main>
+
+<!-- images modal -->
+<div id="lightbox" class="lightbox hidden">
+  <div class="lightbox-backdrop"></div>
+  <div class="lightbox-inner">
+    <button class="lightbox-close" aria-label="Fechar">×</button>
+    <button class="lightbox-arrow lightbox-prev" aria-label="Imagem anterior">‹</button>
+    <img id="lightbox-image" alt="Equipamento" />
+    <button class="lightbox-arrow lightbox-next" aria-label="Próxima imagem">›</button>
+  </div>
+</div>
+
+<!-- booking modal -->
+<div id="booking-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <button id="modal-close" class="modal-close">×</button>
+    <h2>Reservar equipamento</h2>
+
+    <form id="booking-form">
+      <div class="form-row">
+        <label for="startDate">Data de início</label>
+        <input id="startDate" name="startDate" type="text" />
+      </div>
+
+      <div class="form-row">
+        <label for="startTime">Hora de início</label>
+        <input id="startTime" name="startTime" type="time" />
+      </div>
+
+      <div class="form-row">
+        <label for="endDate">Data de fim</label>
+        <input id="endDate" name="endDate" type="text" />
+      </div>
+
+      <div class="form-row">
+        <label for="endTime">Hora de fim</label>
+        <input id="endTime" name="endTime" type="time" />
+      </div>
+
+      <!-- resumo do valor a pagar -->
+      <p id="payment-summary"></p>
+
+      <!-- Stripe card element -->
+      <div id="card-element" class="card-element"></div>
+      <div id="card-errors" class="card-errors"></div>
+
+      <!-- paga e confirma a reserva -->
+      <button id="pay-button" type="submit" class="primary-btn">
+        Pagar e confirmar reserva
+      </button>
+    </form>
+
+    <p id="booking-message"></p>
+
+    <button id="cancel-booking-button" class="secondary-btn hidden">
+      Cancelar reserva atual
+    </button>
+  </div>
+</div>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="https://js.stripe.com/v3"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="js/item.js"></script>
+</body>
+</html>

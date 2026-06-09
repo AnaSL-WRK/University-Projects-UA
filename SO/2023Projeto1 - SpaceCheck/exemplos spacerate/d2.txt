@@ -1,0 +1,7 @@
+SIZE NAME 20231111 -d Oct 10 23:40 sop
+1496043 sop
+735 sop/praticas/aula3
+735 sop/praticas
+NA sop/[restricted_access]
+0 sop/tp
+0 sop/praticas/aula4

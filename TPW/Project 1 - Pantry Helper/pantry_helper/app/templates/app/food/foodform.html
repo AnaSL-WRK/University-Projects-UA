@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Pantry Helper{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Pantry item</span>
+        <h1>{{ page_title }}</h1>
+        <p class="page-subtitle">Fill in the item details below.</p>
+    </div>
+</div>
+
+{% if add_ingredient_url %}
+    <div class="card">
+        <h2>Missing ingredient?</h2>
+        <p class="helper-text">Can't find the food in the list? Create a new ingredient first.</p>
+        <div class="page-actions">
+            <a href="{{ add_ingredient_url }}" class="btn btn-secondary">Create a new ingredient</a>
+        </div>
+    </div>
+{% endif %}
+
+<form method="post" class="card form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div class="page-actions">
+        <button type="submit" class="btn">{{ submit_label }}</button>
+        <a href="{% url 'app:food_list' %}" class="btn btn-secondary">Back to pantry</a>
+    </div>
+</form>
+{% endblock %}

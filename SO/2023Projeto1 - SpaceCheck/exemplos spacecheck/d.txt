@@ -1,0 +1,7 @@
+SIZE NAME 20231111 -d Oct 10 23:40 sop
+1496189 sop
+881 sop/praticas/aula3
+881 sop/praticas
+NA sop/[restricted_access]
+0 sop/teoricas 2023
+0 sop/praticas/aula4

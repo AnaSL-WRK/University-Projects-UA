@@ -1,0 +1,484 @@
+{
+  "id": "5cb25126-c0c0-4466-be93-ffff4e6d6d44",
+  "version": "2.0",
+  "name": "FestMakers",
+  "url": "https://anasl-wrk.github.io",
+  "tests": [{
+    "id": "50eab1b6-9288-46a0-9176-8962b8e00d1b",
+    "name": "FestMakers/Artur",
+    "commands": [{
+      "id": "a46d971b-838a-4111-9d5a-40a1fd653e33",
+      "comment": "",
+      "command": "open",
+      "target": "/ProjetoMAS/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "585c49a6-4ee8-40dd-a0c3-9e2d6911b609",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "974x1047",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "dd694776-a1ed-46e8-b7b8-b5883f63b9dd",
+      "comment": "",
+      "command": "click",
+      "target": "css=html",
+      "targets": [
+        ["css=html", "css:finder"],
+        ["xpath=//html", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "36c2f550-c443-4f6f-9415-01db78d37027",
+      "comment": "",
+      "command": "click",
+      "target": "css=.scroll-link",
+      "targets": [
+        ["css=.scroll-link", "css:finder"],
+        ["xpath=//a[contains(text(),'Faça a sua marcação')]", "xpath:link"],
+        ["xpath=(//a[@onclick=\"document.getElementById('id01').style.display='block'\"])[2]", "xpath:attributes"],
+        ["xpath=(//a[contains(@href, '#')])[4]", "xpath:href"],
+        ["xpath=//div/div/div/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "92eb0c25-6e2c-4451-8dfb-6ef0480f69fb",
+      "comment": "",
+      "command": "click",
+      "target": "name=uname",
+      "targets": [
+        ["name=uname", "name"],
+        ["css=input:nth-child(2)", "css:finder"],
+        ["xpath=//input[@name='uname']", "xpath:attributes"],
+        ["xpath=//div[@id='id01']/form/div[3]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "5fcc9b09-5130-40b6-ba58-88069292bf43",
+      "comment": "",
+      "command": "type",
+      "target": "name=uname",
+      "targets": [
+        ["name=uname", "name"],
+        ["css=input:nth-child(2)", "css:finder"],
+        ["xpath=//input[@name='uname']", "xpath:attributes"],
+        ["xpath=//div[@id='id01']/form/div[3]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "goncassilva02@gmail.com"
+    }, {
+      "id": "28d9b999-8a8d-461b-ac90-88bf796529e6",
+      "comment": "",
+      "command": "click",
+      "target": "name=psw",
+      "targets": [
+        ["name=psw", "name"],
+        ["css=input:nth-child(5)", "css:finder"],
+        ["xpath=//input[@name='psw']", "xpath:attributes"],
+        ["xpath=//div[@id='id01']/form/div[3]/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e5ea803f-f795-411b-b2b9-4d07ce08b8fc",
+      "comment": "",
+      "command": "type",
+      "target": "name=psw",
+      "targets": [
+        ["name=psw", "name"],
+        ["css=input:nth-child(5)", "css:finder"],
+        ["xpath=//input[@name='psw']", "xpath:attributes"],
+        ["xpath=//div[@id='id01']/form/div[3]/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "abcd"
+    }, {
+      "id": "87454ead-ee0b-48a9-944d-30f0822d9eb3",
+      "comment": "",
+      "command": "click",
+      "target": "css=div:nth-child(8) > button",
+      "targets": [
+        ["css=div:nth-child(8) > button", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//div[@id='id01']/form/div[3]/div/button", "xpath:idRelative"],
+        ["xpath=//div[3]/div/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7e397acd-8881-4892-829e-24df1879b91e",
+      "comment": "",
+      "command": "click",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[2]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c9844375-ae36-418e-b789-5be8b9c62775",
+      "comment": "",
+      "command": "type",
+      "target": "id=address",
+      "targets": [
+        ["id=address", "id"],
+        ["css=#address", "css:finder"],
+        ["xpath=//input[@id='address']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[2]/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": "Av. Robert Smith"
+    }, {
+      "id": "a75cef1d-f441-4ce6-b348-156e9a70405b",
+      "comment": "",
+      "command": "click",
+      "target": "id=city",
+      "targets": [
+        ["id=city", "id"],
+        ["css=.input-field:nth-child(4) > #city", "css:finder"],
+        ["xpath=//input[@id='city']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[3]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "16adaa66-874a-4e76-bbe9-824c9c3f8fab",
+      "comment": "",
+      "command": "type",
+      "target": "id=city",
+      "targets": [
+        ["id=city", "id"],
+        ["css=.input-field:nth-child(4) > #city", "css:finder"],
+        ["xpath=//input[@id='city']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[3]/input", "xpath:idRelative"],
+        ["xpath=//div[3]/input", "xpath:position"]
+      ],
+      "value": "Braga"
+    }, {
+      "id": "eaf810f4-ac9d-4a1e-891d-3085c010d8df",
+      "comment": "",
+      "command": "click",
+      "target": "css=.input-field:nth-child(5) > #city",
+      "targets": [
+        ["css=.input-field:nth-child(5) > #city", "css:finder"],
+        ["xpath=(//input[@id='city'])[2]", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[4]/input", "xpath:idRelative"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d9f21cab-1b0e-4de1-9b57-0db190240626",
+      "comment": "",
+      "command": "type",
+      "target": "css=.input-field:nth-child(5) > #city",
+      "targets": [
+        ["css=.input-field:nth-child(5) > #city", "css:finder"],
+        ["xpath=(//input[@id='city'])[2]", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[4]/input", "xpath:idRelative"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": "Braga"
+    }, {
+      "id": "b2a6616e-ccfe-4931-95ce-b37f909af796",
+      "comment": "",
+      "command": "click",
+      "target": "id=postal_code",
+      "targets": [
+        ["id=postal_code", "id"],
+        ["css=#postal_code", "css:finder"],
+        ["xpath=//input[@id='postal_code']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[5]/input", "xpath:idRelative"],
+        ["xpath=//div[5]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cce34d9f-9e08-4012-bdcb-439778b4e8f4",
+      "comment": "",
+      "command": "type",
+      "target": "id=postal_code",
+      "targets": [
+        ["id=postal_code", "id"],
+        ["css=#postal_code", "css:finder"],
+        ["xpath=//input[@id='postal_code']", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[5]/input", "xpath:idRelative"],
+        ["xpath=//div[5]/input", "xpath:position"]
+      ],
+      "value": "4715-213"
+    }, {
+      "id": "790bc3d1-4867-49a4-ac4e-c1ed4aaf7326",
+      "comment": "",
+      "command": "click",
+      "target": "css=.scroll-link",
+      "targets": [
+        ["css=.scroll-link", "css:finder"],
+        ["xpath=//a[contains(text(),'Verificar localização')]", "xpath:link"],
+        ["xpath=//a[@onclick=\"alert('Serviço disponível para a sua área!')\"]", "xpath:attributes"],
+        ["xpath=//form[@id='billingAddress']/div[6]/div/a", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, 'User O seu Evento.html')])[2]", "xpath:href"],
+        ["xpath=//div[6]/div/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "aeb81863-baa1-489f-bcac-a92bcde1eefe",
+      "comment": "",
+      "command": "click",
+      "target": "css=.topleft > li:nth-child(2) > a",
+      "targets": [
+        ["css=.topleft > li:nth-child(2) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'A sua Ementa')]", "xpath:link"],
+        ["xpath=//a[contains(@href, 'User AsuaEmenta.html')]", "xpath:href"],
+        ["xpath=//li[2]/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c6590c1e-158f-425d-a339-9166ef23de0c",
+      "comment": "",
+      "command": "click",
+      "target": "css=.row:nth-child(2) > .col-sm-6:nth-child(1) > .item:nth-child(1) .add-cart",
+      "targets": [
+        ["css=.row:nth-child(2) > .col-sm-6:nth-child(1) > .item:nth-child(1) .add-cart", "css:finder"],
+        ["xpath=//a[contains(text(),'Comprar')]", "xpath:link"],
+        ["xpath=//a[@value='6.00']", "xpath:attributes"],
+        ["xpath=//span[2]/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1f8243db-674e-4b8b-8ae3-f5b31df60cc5",
+      "comment": "",
+      "command": "click",
+      "target": "css=.row:nth-child(2) > .col-sm-6:nth-child(1) > .item:nth-child(1) .add-cart",
+      "targets": [
+        ["css=.row:nth-child(2) > .col-sm-6:nth-child(1) > .item:nth-child(1) .add-cart", "css:finder"],
+        ["xpath=//a[contains(text(),'Comprar')]", "xpath:link"],
+        ["xpath=//a[@value='6.00']", "xpath:attributes"],
+        ["xpath=//span[2]/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1d4d84cd-b27a-4777-9036-9400886c2288",
+      "comment": "",
+      "command": "click",
+      "target": "css=.cart",
+      "targets": [
+        ["css=.cart", "css:finder"],
+        ["xpath=//a[contains(@href, 'User Carrinho de compras.html')]", "xpath:href"],
+        ["xpath=//div[2]/div/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "96410520-f14d-4717-86b1-dfa6c0f68f7e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.product > span",
+      "targets": [
+        ["css=.product > span", "css:finder"],
+        ["xpath=//div/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Bruschetta De Tomate')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e55e359d-e20b-4282-ae1f-752696ed2efb",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.product > span",
+      "targets": [
+        ["css=.product > span", "css:finder"],
+        ["xpath=//div/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Bruschetta De Tomate')]", "xpath:innerText"]
+      ],
+      "value": "Bruschetta De Tomate"
+    }, {
+      "id": "46469fc4-d72b-472d-8bc1-088d5a5d95cb",
+      "comment": "",
+      "command": "click",
+      "target": "css=.products > .quantity",
+      "targets": [
+        ["css=.products > .quantity", "css:finder"],
+        ["xpath=//div[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "46aab3af-3bce-4e44-9a1d-6f234063b87a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.basketTotal",
+      "targets": [
+        ["css=.basketTotal", "css:finder"],
+        ["xpath=//h4[2]", "xpath:position"],
+        ["xpath=//h4[contains(.,'€12,00')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "2e717694-8b0e-41bf-b06d-ea18beff6ab0",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.basketTotal",
+      "targets": [
+        ["css=.basketTotal", "css:finder"],
+        ["xpath=//h4[2]", "xpath:position"],
+        ["xpath=//h4[contains(.,'€12,00')]", "xpath:innerText"]
+      ],
+      "value": "€12,00"
+    }, {
+      "id": "a63f5405-b5ba-4aeb-8132-b94a4f1f9f18",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn",
+      "targets": [
+        ["css=.btn", "css:finder"],
+        ["xpath=//button[@onclick=\"window.location.href='User o seu Evento Custom.html'\"]", "xpath:attributes"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Escolher ementa')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bb70f7b3-fe82-4547-992a-45b518b599fb",
+      "comment": "",
+      "command": "click",
+      "target": "id=datepicker",
+      "targets": [
+        ["id=datepicker", "id"],
+        ["css=#datepicker", "css:finder"],
+        ["xpath=//input[@id='datepicker']", "xpath:attributes"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c9ee86ad-63bc-46c2-9995-4d7d4a009c00",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=22",
+      "targets": [
+        ["linkText=22", "linkText"],
+        ["css=.ui-state-highlight", "css:finder"],
+        ["xpath=//a[contains(text(),'22')]", "xpath:link"],
+        ["xpath=//div[@id='ui-datepicker-div']/table/tbody/tr[4]/td[6]/a", "xpath:idRelative"],
+        ["xpath=(//a[contains(@href, '#')])[23]", "xpath:href"],
+        ["xpath=//tr[4]/td[6]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'22')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "13a5a536-94fd-46b4-91c5-a7e4e5ef7f04",
+      "comment": "",
+      "command": "click",
+      "target": "name=phone",
+      "targets": [
+        ["name=phone", "name"],
+        ["css=fieldset:nth-child(3) > input", "css:finder"],
+        ["xpath=//input[@name='phone']", "xpath:attributes"],
+        ["xpath=//fieldset[3]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "075c14db-7430-4868-bc73-2e734b3881af",
+      "comment": "",
+      "command": "type",
+      "target": "name=phone",
+      "targets": [
+        ["name=phone", "name"],
+        ["css=fieldset:nth-child(3) > input", "css:finder"],
+        ["xpath=//input[@name='phone']", "xpath:attributes"],
+        ["xpath=//fieldset[3]/input", "xpath:position"]
+      ],
+      "value": "15"
+    }, {
+      "id": "a5366dd8-0579-4ece-b91a-067285a14d60",
+      "comment": "",
+      "command": "click",
+      "target": "css=fieldset:nth-child(4) > input",
+      "targets": [
+        ["css=fieldset:nth-child(4) > input", "css:finder"],
+        ["xpath=(//input[@name='phone'])[2]", "xpath:attributes"],
+        ["xpath=//fieldset[4]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "735b7824-d905-435a-8b68-11629dc5099e",
+      "comment": "",
+      "command": "type",
+      "target": "css=fieldset:nth-child(4) > input",
+      "targets": [
+        ["css=fieldset:nth-child(4) > input", "css:finder"],
+        ["xpath=(//input[@name='phone'])[2]", "xpath:attributes"],
+        ["xpath=//fieldset[4]/input", "xpath:position"]
+      ],
+      "value": "945185165"
+    }, {
+      "id": "e18d9758-8213-4bb4-b7b8-5a6dbbf11e1e",
+      "comment": "",
+      "command": "click",
+      "target": "css=fieldset > .btn",
+      "targets": [
+        ["css=fieldset > .btn", "css:finder"],
+        ["xpath=//button[@type='submit']", "xpath:attributes"],
+        ["xpath=//fieldset[5]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cd3dd6cf-f18c-4b94-b71d-d9b4cca71249",
+      "comment": "",
+      "command": "click",
+      "target": "css=#headingTwo span",
+      "targets": [
+        ["css=#headingTwo span", "css:finder"],
+        ["xpath=//div[@id='headingTwo']/h2/button/div/span", "xpath:idRelative"],
+        ["xpath=//button/div/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Paypal')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "eb2c7235-fc8e-4b03-84ee-a3746dba9f00",
+      "comment": "",
+      "command": "click",
+      "target": "css=.form-control:nth-child(1)",
+      "targets": [
+        ["css=.form-control:nth-child(1)", "css:finder"],
+        ["xpath=(//input[@type='text'])[4]", "xpath:attributes"],
+        ["xpath=//div[@id='collapseTwo']/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "6e24da61-dc5c-4885-95b8-48c08925ed7e",
+      "comment": "",
+      "command": "type",
+      "target": "css=.form-control:nth-child(1)",
+      "targets": [
+        ["css=.form-control:nth-child(1)", "css:finder"],
+        ["xpath=(//input[@type='text'])[4]", "xpath:attributes"],
+        ["xpath=//div[@id='collapseTwo']/div/input", "xpath:idRelative"],
+        ["xpath=//div/input", "xpath:position"]
+      ],
+      "value": "goncassilva@hotmail.com"
+    }, {
+      "id": "51633131-176a-40ce-bc71-fbf73b99f083",
+      "comment": "",
+      "command": "click",
+      "target": "css=#collapseTwo .btn",
+      "targets": [
+        ["css=#collapseTwo .btn", "css:finder"],
+        ["xpath=//button[@onclick=\"alert('Pagamento bem sucedido! Por favor aguarde o nosso contacto.', window.location.href='UserIndex.html')\"]", "xpath:attributes"],
+        ["xpath=//div[@id='collapseTwo']/div/button", "xpath:idRelative"],
+        ["xpath=//div[2]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Confirmar')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "f62c54e5-a8d8-422d-89d1-d897ce34ea4c",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["50eab1b6-9288-46a0-9176-8962b8e00d1b"]
+  }],
+  "urls": ["https://anasl-wrk.github.io/"],
+  "plugins": []
+}

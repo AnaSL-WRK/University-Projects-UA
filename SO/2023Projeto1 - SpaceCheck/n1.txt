@@ -1,0 +1,7 @@
+SIZE NAME 20231111 -n *.sh sop
+2930 sop/praticas
+2930 sop
+1926 sop/praticas/aula4
+1004 sop/praticas/aula3
+NA sop/restricted_access
+0 sop/teoricas 2023

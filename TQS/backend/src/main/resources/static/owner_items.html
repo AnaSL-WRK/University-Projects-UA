@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Meus Equipamentos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Área do Owner</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+
+
+    <!--NOTIFICAÇÕES -->
+      <div class="notif-wrapper">
+        <button id="notif-bell" class="notif-bell" type="button" aria-label="Notificações">
+          🔔
+          <span id="notif-count" class="notif-count hidden">0</span>
+        </button>
+
+        <div id="notif-dropdown" class="notif-dropdown hidden">
+          <div class="notif-dropdown-header">
+            <span>Notificações</span>
+            <button id="notif-mark-all" type="button" class="notif-mark-all">
+              Marcar todas como lidas
+            </button>
+          </div>
+          <div id="notif-list" class="notif-list">
+          </div>
+        </div>
+      </div>
+
+  </div>
+</header>
+
+
+<main>
+
+  <section class="search-section">
+    <h2>Os Meus Equipamentos</h2>
+
+     <form id="search-form">
+      <input id="search-input" type="text" placeholder="Pesquisar por nome ou descrição..." />
+      <button id="search-button">Pesquisar</button>
+    </form>
+
+    <p id="my-status"></p>
+  </section>
+
+  <section class="results-section">
+    <h2>Resultados</h2>
+    <div id="results"></div>
+  </section>
+
+</main>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/owner_items.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  padding: 1rem 0 0;
+  background: var(--bg);
+}
+
+.navbar {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  background: var(--primary);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  color: white;
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.household-selector select {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 200px;
+}
+.household-selector select option {
+  background: var(--primary-dark);
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+}
+.nav-links a {
+  color: white;
+  font-weight: 600;
+  opacity: 0.9;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: opacity 0.2s, background 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+  background: rgba(255,255,255,0.18);
+  text-decoration: none;
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.user-btn {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+.user-btn:hover { opacity: 1; text-decoration: none; }
+
+.nav-user button {
+  background: white;
+  color: var(--primary-dark);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nav-user button:hover { background: #fff7ef; }

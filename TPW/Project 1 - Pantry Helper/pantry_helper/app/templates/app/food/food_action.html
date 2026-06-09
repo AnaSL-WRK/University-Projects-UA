@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Pantry Helper{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Pantry action</span>
+        <h1>{{ page_title }}</h1>
+        <p class="page-subtitle">Update the quantity for this pantry item.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>{{ food.ingredient.name }}</h2>
+    <p class="page-subtitle">Current quantity: {{ food.quantity }} {{ food.unit }}</p>
+</div>
+
+<form method="post" class="card form-card">
+    {% csrf_token %}
+
+    <div class="form-field">
+        <label for="{{ form.quantity.id_for_label }}">{{ form.quantity.label }}</label>
+        {{ form.quantity }}
+        {% if form.quantity.help_text %}
+            <p class="helper-text">{{ form.quantity.help_text }}</p>
+        {% endif %}
+        {{ form.quantity.errors }}
+    </div>
+
+    <div class="form-field">
+        <label for="{{ form.reason.id_for_label }}">{{ form.reason.label }}</label>
+        {{ form.reason }}
+        {{ form.reason.errors }}
+    </div>
+
+    <div class="page-actions">
+        <button type="submit" class="btn">{{ submit_label }}</button>
+        <a href="{% url 'app:food_list' %}" class="btn btn-secondary">Back to pantry</a>
+    </div>
+</form>
+{% endblock %}

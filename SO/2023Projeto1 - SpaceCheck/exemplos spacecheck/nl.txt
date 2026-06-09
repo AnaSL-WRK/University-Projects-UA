@@ -1,0 +1,3 @@
+SIZE NAME 20231111 -n *.sh -l 2 sop
+2930 sop/praticas
+2930 sop

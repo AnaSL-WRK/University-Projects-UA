@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - As Minhas Reservas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Área do Utilizador - As Minhas Reservas</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div class="notif-wrapper">
+      <button id="notif-bell" class="notif-bell" type="button" aria-label="Notificações">
+        🔔
+        <span id="notif-count" class="notif-count hidden">0</span>
+      </button>
+
+      <div id="notif-dropdown" class="notif-dropdown hidden">
+        <div class="notif-dropdown-header">
+          <span>Notificações</span>
+          <button id="notif-mark-all" type="button" class="notif-mark-all">
+            Marcar todas como lidas
+          </button>
+        </div>
+        <div id="notif-list" class="notif-list"></div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<main>
+  <section class="search-section">
+    <h2>As minhas Reservas</h2>
+
+    <form id="booking-filter-form" class="inline-form">
+      <label for="status-filter">Estado:</label>
+      <select id="status-filter">
+        <option value="">Todos</option>
+        <option value="PENDING">Pendente</option>
+        <option value="CONFIRMED">Aceite</option>
+        <option value="CANCELLED">Cancelada</option>
+        <option value="PAST">Concluída</option>
+      </select>
+      <button type="submit">Filtrar</button>
+    </form>
+
+    <p id="my-bookings-status"></p>
+  </section>
+
+  <!-- SECÇÃO: ATIVAS (PENDING / CONFIRMED / CANCELLED) -->
+  <section class="results-section">
+    <h2>Reservas Ativas</h2>
+    <div id="my-bookings-active"></div>
+  </section>
+
+  <!-- SECÇÃO: PASSADAS (PAST) -->
+  <section class="results-section">
+    <h2>Reservas Passadas</h2>
+    <div id="my-bookings-past"></div>
+  </section>
+</main>
+
+<!-- MODAL FEEDBACK -->
+<div id="feedback-modal" class="modal hidden">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <button id="feedback-close" class="modal-close">×</button>
+    <h2>Avaliar reserva</h2>
+
+    <form id="feedback-form">
+      <label>Classificação</label>
+      <div id="feedback-stars" class="stars-row">
+        <span data-value="1" class="star">★</span>
+        <span data-value="2" class="star">★</span>
+        <span data-value="3" class="star">★</span>
+        <span data-value="4" class="star">★</span>
+        <span data-value="5" class="star">★</span>
+      </div>
+      <input type="hidden" id="feedback-rating" value="0" />
+
+      <label for="feedback-comment">Comentário</label>
+      <textarea id="feedback-comment" rows="3"
+        placeholder="Como correu o aluguer?"></textarea>
+
+      <button type="submit" class="primary-btn">
+        Guardar feedback
+      </button>
+    </form>
+
+    <p id="feedback-message"></p>
+  </div>
+</div>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/my_bookings.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

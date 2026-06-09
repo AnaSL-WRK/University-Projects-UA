@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Pedidos de Reserva</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Área do Owner -  Pedidos de Reserva</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+
+    <!--NOTIFICAÇÕES -->
+      <div class="notif-wrapper">
+        <button id="notif-bell" class="notif-bell" type="button" aria-label="Notificações">
+          🔔
+          <span id="notif-count" class="notif-count hidden">0</span>
+        </button>
+
+        <div id="notif-dropdown" class="notif-dropdown hidden">
+          <div class="notif-dropdown-header">
+            <span>Notificações</span>
+            <button id="notif-mark-all" type="button" class="notif-mark-all">
+              Marcar todas como lidas
+            </button>
+          </div>
+          <div id="notif-list" class="notif-list">
+          </div>
+        </div>
+      </div>
+  </div>
+</header>
+
+<main>
+  <section class="search-section">
+    <h2>Pedidos de reserva</h2>
+
+    <div class="filters">
+      <form id="booking-filter-form" class="inline-form">
+        <label for="status-filter">Estado</label>
+        <select id="status-filter">
+          <option value="">Todos</option>
+          <option value="PENDING">Pendente</option>
+          <option value="CONFIRMED">Aceite</option>
+          <option value="CANCELLED">Cancelado</option>
+        </select>
+
+        <button type="submit">Filtrar</button>
+      </form>
+    </div>
+
+    <p id="booking-status-text"></p>
+  </section>
+
+  <section class="results-section">
+    <h2>Lista de pedidos</h2>
+    <div id="booking-results" class="booking-list"></div>
+  </section>
+</main>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/auth.js"></script>
+<script src="js/owner_bookings.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+geral 
+    "A primeira vez que o script é executado todos os ficheiros e diretorias da diretoria de trabalho
+    devem ser copiados para a diretoria de backup"
+    -- apenas ocorre se backup estiver vazio ou nao existir?
+    -- ocorre em todas as versoes do script?
+
+
+backup_files.sh
+    "Deve atualizar apenas os ficheiros com data de modificação posterior à do ficheiro correspondente no backup." 
+    --  devo tambem apagar os ficheiros que existem em backup mas nao em dir trabalho?
+
+    "e considera que a diretoria de trabalho (fonte) apenas tem ficheiros não tendo qualquer sub-diretoria"
+    -- considero entao so os ficheiros que se encontram na raiz da dir_trabalho? 
+
+    "Durante a sua execução o script deve escrever na consola todos os comandos de cópia e criação de diretorias que executa. Deve também assinalar, com mensagens apropriadas, todos os comandos
+     cuja execução não decorreu de forma normal e situações estranhas"
+    -- com a opcao --c os erros de permissoes tambem devem ser assinaladas?
+
+
+backup_summary.sh
+    -- igualzinho ao backup.sh so com a linha adicional de informacao?
+
+
+backup_check.sh
+    -- as opcoes ainda sao validas neste contexto?
+    -- se houver um file em backup mas nao no dir de trabalho, apago o ficheiro?
+

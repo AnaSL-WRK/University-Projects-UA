@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.name }} | Pantry Helper{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Recipe details</span>
+        <h1>{{ recipe.name }}</h1>
+
+        <div class="tag-row">
+            {% if recipe.author %}
+                <span class="tag tag-muted">Author: {{ recipe.author }}</span>
+            {% endif %}
+
+            {% if recipe.source_site %}
+                <span class="tag tag-muted">Source: {{ recipe.source_site }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="page-actions">
+        {% if recipe.source_url %}
+            <a href="{{ recipe.source_url }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                Original recipe
+            </a>
+        {% endif %}
+        <a href="{% url 'app:recipe_list' %}" class="btn">Back to recipes</a>
+    </div>
+</div>
+
+<div class="card-grid card-grid-3">
+    <article class="card">
+        <span class="stat-label">Available ingredients</span>
+        <div class="stat-value">{{ available_count }} / {{ recipe_ingredients|length }}</div>
+    </article>
+
+    <article class="card">
+        <span class="stat-label">Missing ingredients</span>
+        <div class="stat-value">{{ missing_count }}</div>
+    </article>
+
+    <article class="card">
+        <span class="stat-label">Expiring soon used</span>
+        <div class="stat-value">{{ expiring_match_count }}</div>
+    </article>
+</div>
+
+<div class="dashboard-grid">
+    <section class="card">
+        <h2>Ingredients</h2>
+
+        <div class="list-stack">
+            {% for recipe_ingredient in recipe_ingredients %}
+                <div class="list-row">
+                    <div class="list-row-head">
+                        <div>
+                            <h3>{{ recipe_ingredient.ingredient.name }}</h3>
+                            <p class="muted">
+                                {% if recipe_ingredient.quantity %}{{ recipe_ingredient.quantity }}{% endif %}
+                                {% if recipe_ingredient.unit %} {{ recipe_ingredient.unit }}{% endif %}
+                            </p>
+
+                            {% if recipe_ingredient.line_text %}
+                                <p class="helper-text">{{ recipe_ingredient.line_text }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="tag-row">
+                            {% if recipe_ingredient.is_available %}
+                                <span class="tag tag-success">In pantry</span>
+                            {% else %}
+                                <span class="tag tag-warning">Missing</span>
+                            {% endif %}
+
+                            {% if recipe_ingredient.is_expiring_soon %}
+                                <span class="tag">Expiring soon</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Steps</h2>
+
+        <ol class="step-list">
+            {% for step in steps %}
+                <li>{{ step.step_text }}</li>
+            {% empty %}
+                <li>No steps available.</li>
+            {% endfor %}
+        </ol>
+    </section>
+</div>
+{% endblock %}

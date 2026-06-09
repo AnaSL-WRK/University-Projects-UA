@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Página do Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="admin">
+<header class="site-header">
+  <div class="header-top">
+    <div class="brand">
+      <h1>GimmeSport</h1>
+      <p class="subtitle">Admin Dashboard</p>
+    </div>
+
+    <div id="role-nav-container"></div>
+
+    <div id="auth-links-container"></div>
+  </div>
+</header>
+
+    <div class="actions">
+      <span id="whoami" class="muted"></span>
+      <label class="muted">Range</label>
+      <select id="days">
+        <option value="30">30 days</option>
+        <option value="90" selected>90 days</option>
+        <option value="365">365 days</option>
+      </select>
+      <label class="muted">Bucket</label>
+      <select id="bucket">
+        <option value="DAY" selected>Daily</option>
+        <option value="MONTH">Monthly</option>
+      </select>
+      <label class="muted">Top</label>
+      <select id="limit">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+      </select>
+      <button id="reload">Reload</button>
+    </div>
+  
+
+  <main>
+    <div id="error" class="error" style="display:none"></div>
+
+    <section class="grid cards" style="margin-top: 14px">
+      <div class="card"><div class="k">Active Users</div><div class="v" id="c-active-users">—</div><div class="muted" id="c-active-users-hint"></div></div>
+      <div class="card"><div class="k">Active Listings</div><div class="v" id="c-active-listings">—</div></div>
+      <div class="card"><div class="k">Total Bookings</div><div class="v" id="c-total-bookings">—</div></div>
+      <div class="card"><div class="k">Total Transaction Value</div><div class="v" id="c-total-revenue">—</div><div class="muted">(SUCCESS payments)</div></div>
+    </section>
+
+    <section class="row" style="margin-top: 14px">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px">
+          <div>
+            <div style="font-weight:700">Bookings over time</div>
+            <div class="muted" id="bookings-range">—</div>
+          </div>
+          <span class="pill" id="bucket-pill-1">—</span>
+        </div>
+        <canvas id="bookingsChart"></canvas>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px">
+          <div>
+            <div style="font-weight:700">Revenue over time</div>
+            <div class="muted" id="revenue-range">—</div>
+          </div>
+          <span class="pill" id="bucket-pill-2">—</span>
+        </div>
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </section>
+
+    <section class="row" style="margin-top: 14px">
+      <div class="card">
+        <div style="font-weight:700; margin-bottom: 10px">Top equipments</div>
+        <div class="muted" style="margin-bottom: 8px">Ordered by bookings, then revenue.</div>
+        <div style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipment</th>
+                <th>Category</th>
+                <th>Owner</th>
+                <th>Bookings</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="top-equipments"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; margin-bottom: 10px">Top owners</div>
+        <div class="muted" style="margin-bottom: 8px">Ordered by revenue, then bookings.</div>
+        <div style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Owner</th>
+                <th>Listings</th>
+                <th>Bookings</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="top-owners"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

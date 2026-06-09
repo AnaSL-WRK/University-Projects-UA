@@ -1,0 +1,120 @@
+{
+  "id": "65e4477e-8bea-48ba-9d08-53af78944b96",
+  "version": "2.0",
+  "name": "FestMakers",
+  "url": "https://anasl-wrk.github.io",
+  "tests": [{
+    "id": "d0e22b56-3a18-45c9-937c-767990f96827",
+    "name": "FestMakers/Manuel",
+    "commands": [{
+      "id": "49b97038-8d57-4246-8913-4d028632564d",
+      "comment": "",
+      "command": "open",
+      "target": "/ProjetoMAS/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "77cd503d-0b54-477b-a752-af3fd60ceba4",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "974x1047",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "803f7199-1e7b-491e-9bf1-c56a8a55839a",
+      "comment": "",
+      "command": "click",
+      "target": "id=main-nav",
+      "targets": [
+        ["id=main-nav", "id"],
+        ["css=#main-nav", "css:finder"],
+        ["xpath=//div[@id='main-nav']", "xpath:attributes"],
+        ["xpath=//div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "cf26721a-4479-446a-a44d-25a84e9f5ff8",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav > li:nth-child(4) > a",
+      "targets": [
+        ["css=.nav > li:nth-child(4) > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Contactos')]", "xpath:link"],
+        ["xpath=//div[@id='main-nav']/ul/li[4]/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, 'contact.html')]", "xpath:href"],
+        ["xpath=//div[2]/ul/li[4]/a", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ce7c4768-aa1b-428a-8965-4b55bd0e06da",
+      "comment": "",
+      "command": "click",
+      "target": "css=em",
+      "targets": [
+        ["css=em", "css:finder"],
+        ["xpath=//em", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1862da4e-dcc6-455c-b0ae-5df530cfbb2f",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=em",
+      "targets": [
+        ["css=em", "css:finder"],
+        ["xpath=//em", "xpath:position"]
+      ],
+      "value": "festmakers@gmail.com\\n\\nAv. Robert Smith, 4715-249 Braga\\n+351 253 254 559"
+    }, {
+      "id": "32dd4bfb-c389-435b-a64b-57c86687258f",
+      "comment": "",
+      "command": "click",
+      "target": "css=p:nth-child(2)",
+      "targets": [
+        ["css=p:nth-child(2)", "css:finder"],
+        ["xpath=//p", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "7d6ebf69-26e1-4951-863d-48f779b53135",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=em",
+      "targets": [
+        ["css=em", "css:finder"],
+        ["xpath=//em", "xpath:position"]
+      ],
+      "value": "festmakers@gmail.com\\n\\nAv. Robert Smith, 4715-249 Braga\\n+351 253 254 559"
+    }, {
+      "id": "edd8641e-aeac-45bc-8890-838126a35b01",
+      "comment": "",
+      "command": "click",
+      "target": "css=em",
+      "targets": [
+        ["css=em", "css:finder"],
+        ["xpath=//em", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "bef88ea2-528d-4cfb-aa48-d02f10ceae5d",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=em",
+      "targets": [
+        ["css=em", "css:finder"],
+        ["xpath=//em", "xpath:position"]
+      ],
+      "value": "festmakers@gmail.com\\n\\nAv. Robert Smith, 4715-249 Braga\\n+351 253 254 559"
+    }]
+  }],
+  "suites": [{
+    "id": "e9f912e7-c5bc-4aee-a6fe-d09fe8b9ff44",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": ["d0e22b56-3a18-45c9-937c-767990f96827"]
+  }],
+  "urls": ["https://anasl-wrk.github.io/"],
+  "plugins": []
+}

@@ -1,0 +1,7 @@
+SIZE NAME 20231111 -r sop
+0 sop/teoricas 2023
+NA sop/[restricted_access]
+1105 sop/praticas/aula3
+553746 sop/praticas/aula4
+554851 sop/praticas
+2050159 sop

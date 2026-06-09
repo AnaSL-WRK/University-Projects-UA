@@ -1,0 +1,128 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage{hyperref}
+\usepackage{amsmath,amsfonts}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{url}
+\usepackage{verbatim}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{balance}
+
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{8pt}
+
+\begin{document}
+
+\title{Gender Bias in Data Collection: The Gender Data Gap and Its Downstream Effects in Machine Learning}
+
+\author{Ana Loureiro, 104063, LEI}
+
+\markboth{Universidade de Aveiro, DETI, IAA, March~2026}%
+{Gender Bias in Data Collection: The Gender Data Gap and Its Downstream Effects in Machine Learning}
+\maketitle
+
+
+\begin{abstract}
+Machine learning systems are often presented as objective, but they learn from the data they are given. When that data contains gaps or biases, the models trained on it can reproduce those problems. One important example is the gender data gap, where women are underrepresented, mismeasured, or omitted from datasets. This report examines how these problems in data collection can become ML bias through representation bias, measurement bias, and label bias. It also reviews the main methodologies used to detect and reduce these issues, such as dataset audits, subgroup evaluation, documentation, and post-deployment monitoring. The report argues that many fairness problems in ML do not begin in the model itself, but earlier in the data pipeline, which means they cannot be solved only by adjusting algorithms.
+\end{abstract}
+
+\begin{IEEEkeywords}
+machine learning bias, gender data gap, representation bias, data collection bias, algorithmic fairness
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{D}{ata}-driven decisions are often presented as neutral and objective, but that depends on a big assumption: that the data represents everyone fairly, when in reality, many datasets do not. A big factor behind this is the gender data gap, where women's experiences are missing, undercounted, or measured using standards built mainly around men. When that happens, decisions can systematically favor men while still looking ``evidence-based''. EHL Insights describes this as a structural problem: data collection and analysis can make women ``invisible'' across domains, and invisibility then shapes policy choices and product design choices that treat men as the default user. \cite{1}
+
+From an ML perspective, this matters because models learn patterns from what exists in the training data, not from what should exist in the data. If a dataset underrepresents certain groups, the model will usually perform worse for them or make predictions that reproduce older stereotypes. A UN Women interview gives a simple example: if past records often show men as scientists and women as nurses, ML systems trained on that history may reproduce those stereotypes in automated screening for hiring, lending, and other decisions. \cite{2}
+
+\subsection{How the gender data gap becomes ML bias}
+In ML pipelines, gender data gaps usually turn into harm through a small set of repeated patterns. First is representation bias: if women are missing or are limited in training data, the model may generalize poorly to them. Second is measurement bias, even when women are present, the features collected may reflect male-centric norms (e.g., sensor thresholds, product ergonomics, or clinical definitions), meaning the data does not reflect women's experiences as accurately. Third is label bias: when labels come from human systems with a history of bias (e.g., in medical diagnosis, hiring decisions or policing records), the ``ground truth'' is already not neutral. The model is trained to match these targets, which can reproduce and even amplify past inequities.
+
+A practical way to think about this is that the model is not ``learning fairness'', it is learning a mapping from features to labels that were produced by a real-world pipeline. If that pipeline is biased, the model can still look accurate with respect to the labels it was trained on, while still producing unfair outcomes when deployed. This is why it helps to frame bias as a lifecycle issue (collection $\rightarrow$ measurement $\rightarrow$ labeling $\rightarrow$ evaluation $\rightarrow$ deployment), rather than blame only the training algorithm. \cite{3}
+
+Even when teams evaluate models ``correctly'' (e.g., using train/test splits or cross-validation), gender gaps can stay hidden if the evaluation set is not representative, or if results are only reported as one average metric. ML-lifecycle work highlights evaluation bias and aggregation bias as common sources of harm. \cite{3}
+
+Another common misunderstanding is believing that removing gender from the dataset automatically makes a model fair. In practice, even if the gender column is removed, other features can still indirectly reveal gender information. For example, first names, shopping or browsing patterns, or the types of services someone uses can be correlated with gender in many datasets. Because of these correlations, the model can still ``pick up'' gender-related information without being told gender explicitly. For this reason, removing gender alone is usually not enough to prevent biased outcomes. \cite{4}
+
+Because label bias turns biased past decisions into ``ground truth'' for supervised learning, documenting how labels were produced and who is represented becomes essential, not optional. This is why documentation is an ML-relevant method rather than ``extra paperwork''. ``Datasheets for Datasets'' and ``Model Cards'' encourage teams to record which populations are represented, how labels were obtained, what subgroup evaluations were performed, and what limitations are known. \cite{5,6}
+
+Finally, deployment can make gender gaps worse over time. ML-lifecycle work describes deployment bias and feedback effects: once a model is used to decide who gets screened or selected for an intervention, the future data collected is shaped by that model's decisions. \cite{3}
+
+\section{Methodology}
+This section describes the main methodologies used to identify and reduce gender-related bias in ML systems, focusing on where bias can enter (data $\rightarrow$ labels $\rightarrow$ evaluation $\rightarrow$ deployment). The overall idea is that if the dataset is biased, ``better models'' alone will not fix the problem, so the methodology should include checks and interventions before and after training. \cite{3,4}
+
+\subsection{Dataset audits before training}
+A first step is to treat the dataset as the measurement instrument of the ML system. Before selecting a model, teams can audit the dataset in three complementary ways: representation auditing, measurement auditing, and label auditing. These audits help identify whether bias originates from representation, measurement choices, or labeling processes. \cite{3,4}
+
+\subsection{Evaluation with subgroup reporting}
+After training, evaluation should be disaggregated across relevant groups instead of reporting only a single average metric. This allows researchers to detect whether performance differs systematically across groups or error types. \cite{6}
+
+\subsection{Mitigation methods}
+Mitigation strategies can intervene at three different levels: data-level methods such as resampling, model-level methods such as fairness constraints, and output-level methods such as post-processing. Each of these approaches addresses different parts of the ML pipeline, but none fully solves bias when the underlying data is flawed. \cite{4}
+
+\subsection{Documentation}
+Documentation frameworks such as ``Datasheets for Datasets'' and ``Model Cards'' encourage transparency about dataset composition, labeling practices, and known limitations. These tools help reduce the risk that datasets are reused in inappropriate contexts without understanding their biases. \cite{5,6}
+
+\subsection{Post-deployment monitoring}
+Because ML systems evolve after deployment, monitoring subgroup outcomes and changes in data distribution is necessary to detect feedback effects and emerging disparities. \cite{3}
+
+\section{Discussion}
+The methodologies reviewed above are useful, but they do not all address the same part of the problem. Dataset audits are more effective for identifying where bias begins, especially when the issue comes from representation, measurement, or labels. In contrast, model-level and output-level mitigation methods mainly act after those problems already exist. This makes upstream methods more preventive, while downstream methods are more corrective. In the context of the gender data gap, many harms begin before model training rather than inside the model itself.  \cite{3,4}
+
+Between these two extremes, subgroup evaluation and documentation also play an important role. They do not directly remove bias, but they make it easier to detect when systems fail specific groups and to understand why. In gender-related datasets, gender information may be missing or inconsistently defined, and labels may reflect biased past decisions. In such situations, fairness constraints or post-processing may improve metrics without addressing the underlying cause of bias. \cite{4,5,6}
+
+Post-deployment monitoring is also necessary, especially because feedback loops can reinforce bias over time. However, it remains a late-stage method that detects problems only after systems are already in use. For this reason, combining dataset audits, subgroup evaluation, documentation, and monitoring provides a more robust strategy than relying on fairness metrics alone. \cite{3,6}
+
+\section{Critical Analysis}
+Based on the methodologies studied, gender bias in ML should mainly be treated as a data problem that later becomes a model problem. If women are underrepresented in the dataset, if features are measured using male-centered assumptions, or if labels come from biased historical decisions, even a well-performing model can still produce unfair outcomes.
+
+For this reason, the most important interventions occur earlier in the pipeline, particularly dataset audits, subgroup evaluation, and documentation. Downstream fairness techniques such as constraints or post-processing can still reduce disparities, but they should not be treated as complete solutions. \cite{3,4}
+
+Ultimately, addressing the gender data gap is not only a technical challenge in machine learning, but also a broader issue related to how data is collected and used. Improving fairness therefore requires more inclusive data collection and greater transparency in how datasets and models are developed.
+
+\section{Acknowledgement of AI tools}
+ChatGPT was used as a support tool during the preparation of this work. It helped mainly with organizing the structure of the report, improving the wording of some paragraphs, and making the text clearer and more scientific. However, it was not used as a source of information or evidence. The factual claims, methodological descriptions, and technical arguments presented in this report were taken from the referenced sources selected during the research process, not from ChatGPT. The writing and interpretation of the content are the author's own, with the tool serving only to support revision, wording, and overall coherence.
+
+
+
+
+\balance
+\begin{thebibliography}{00}
+\bibitem{1}
+EHL Insights, ``The Gender Data Gap: Why Data Bias Matters.'' 
+[Online]. Available: \url{https://hospitalityinsights.ehl.edu/data-bias-gender-data-gap}. 
+[Accessed: Mar. 2026].
+
+\bibitem{2}
+UN Women, ``How AI Reinforces Gender Bias - and What We Can Do About It,'' 2025. 
+[Online]. Available: \url{https://www.unwomen.org/en/news-stories/interview/2025/02/how-ai-reinforces-gender-bias-and-what-we-can-do-about-it}. 
+[Accessed: Mar. 2026].
+
+\bibitem{3}
+S. Suresh and J. V. Guttag, ``A Framework for Understanding Sources of Harm Throughout the Machine Learning Lifecycle,'' MIT, 2021. 
+[Online]. Available: \url{https://dspace.mit.edu/bitstream/handle/1721.1/143588/3465416.3483305.pdf}. 
+[Accessed: Mar. 2026].
+
+\bibitem{4}
+S. Barocas, M. Hardt, and A. Narayanan, 
+\textit{Fairness and Machine Learning: Limitations and Opportunities}. 
+[Online]. Available: \url{https://fairmlbook.org/pdf/fairmlbook.pdf}. 
+[Accessed: Mar. 2026].
+
+\bibitem{5}
+T. Gebru et al., ``Datasheets for Datasets,'' 
+\textit{arXiv preprint arXiv:1803.09010}, 2018. 
+[Online]. Available: \url{https://arxiv.org/abs/1803.09010}. 
+[Accessed: Mar. 2026].
+
+\bibitem{6}
+M. Mitchell et al., ``Model Cards for Model Reporting,'' 
+\textit{Proceedings of the Conference on Fairness, Accountability, and Transparency (FAccT)}, 2019. 
+[Online]. Available: \url{https://arxiv.org/abs/1810.03993}. 
+[Accessed: Mar. 2026].
+\end{thebibliography}
+
+\end{document}
+

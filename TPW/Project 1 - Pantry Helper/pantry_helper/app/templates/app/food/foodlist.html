@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Pantry | Pantry Helper{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <span class="eyebrow">Inventory</span>
+        <h1>Pantry</h1>
+        <p class="page-subtitle">Browse everything currently registered in your household pantry.</p>
+    </div>
+
+    {% if perms.app.add_food %}
+        <a href="{% url 'app:food_new' %}" class="btn">Add food</a>
+    {% endif %}
+</div>
+
+
+{% if foods %}
+    <div class="card-grid card-grid-2">
+        {% for food in foods %}
+            <article class="card item-card">
+                <div class="item-card-head">
+                    <div>
+                        <h3>{{ food.ingredient.name }}</h3>
+                        <p class="muted">{{ food.quantity }} {{ food.unit }} · {{ food.get_location_display }}</p>
+                    </div>
+
+                    {% if food.expiry_date %}
+                        <span class="tag">Expires {{ food.expiry_date }}</span>
+                    {% else %}
+                        <span class="tag tag-muted">No expiry date</span>
+                    {% endif %}
+                </div>
+
+                {% if food.notes %}
+                    <p class="item-notes">{{ food.notes }}</p>
+                {% endif %}
+
+                <div class="page-actions">
+                    {% if perms.app.change_food %}
+                        <a href="{% url 'app:food_edit' food.pk %}" class="btn btn-secondary">Edit</a>
+                    {% endif %}
+
+                    {% if perms.app.delete_food %}
+                        <a href="{% url 'app:food_delete' food.pk %}" class="btn btn-secondary">Delete</a>
+                    {% endif %}
+
+                    {% if perms.app.mark_food_consumed %}
+                        <a href="{% url 'app:food_consume' food.pk %}" class="btn">Consume</a>
+                    {% endif %}
+
+                    {% if perms.app.mark_food_wasted %}
+                        <a href="{% url 'app:food_waste' food.pk %}" class="btn btn-secondary">Waste</a>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <section class="card empty-state">
+        <h2>No foods in pantry yet.</h2>
+        <p class="page-subtitle">Start by adding your first pantry item.</p>
+
+        {% if perms.app.add_food %}
+            <div class="page-actions" style="justify-content: center;">
+                <a href="{% url 'app:food_new' %}" class="btn">Add food</a>
+            </div>
+        {% endif %}
+    </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>GimmeSport - Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+<header>
+  <h1>GimmeSport</h1>
+  <p class="subtitle">Para o atleta Part-Time</p>
+</header>
+
+<main>
+  <section class="search-section">
+    <h2>Entrar na tua conta</h2>
+    <p>Acede ao GimmeSport para gerir reservas, equipamentos e muito mais.</p>
+  </section>
+
+  <section class="results-section">
+    <div class="auth-card">
+      <form id="login-form" class="auth-form">
+        <div class="form-row">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" required />
+        </div>
+
+        <div class="form-row">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" required />
+        </div>
+
+        <button type="submit" class="primary-btn auth-btn">Entrar</button>
+      </form>
+
+      <p id="login-message" class="auth-message"></p>
+
+      <p class="auth-switch">
+        Ainda não tens conta?
+        <a href="register.html">Regista-te aqui</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>ToCaNet - Projeto TQS 2025</small>
+</footer>
+
+<script src="js/login.js"></script>
+</body>
+</html>

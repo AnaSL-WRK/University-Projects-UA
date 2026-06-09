@@ -1,0 +1,147 @@
+✔️ Deve atualizar apenas os ficheiros com data de modificação posterior à do ficheiro correspondente no backup
+
+✔️ o cp deve copiar apenas um ficheiro e deve usar a opção -a 
+
+✔️ escrever na consola todos os comandos de cópia e criação de diretorias que executa
+
+Deve também assinalar, com mensagens apropriadas, todos os comandos cuja execução não decorreu de forma normal e situações estranhas (por exemplo: ficheiro em backup é mais recente do que ficheiro na diretoria de trabalho; problemas relacionados com permissões;
+
+✔️ A diretoria de trabalho deve existir na altura em que o script é executado, caso contrário, o script deve terminar imediatamente com uma mensagem apropriada.
+
+
+
+-- opcoes
+Um parâmetro adicional -c
+poderá ser usado para ativar a opção de checking, em que o script apresenta na consola todos os
+comandos, mas não executa nenhum, ou seja, não altera o conteúdo da diretoria de backup
+
+A opção -b
+permite a indicação de um ficheiro de texto que contém uma lista de ficheiros (ou diretorias) que não
+devem ser copiados para a diretoria de backup
+
+
+A opção -r indica que apenas devem ser copiados os
+ficheiros que verificam uma expressão regular.
+
+
+./backup.sh [-c] [-b tfile] [-r regexpr] dir_trabalho dir_backup
+
+
+------ backup_files.sh (1st)
+✔️ a diretoria de trabalho (fonte) apenas tem ficheiros não tendo qualquer sub-diretoria
+✔️ Este script permite a utilização de -c como parâmetro, mas não as restantes opções
+✔️ Deve atualizar apenas os ficheiros com data de modificação posterior à do ficheiro correspondente no backup.
+
+
+
+------ backup.sh (2nd)
+✔️ a diretoria de trabalho pode ter ficheiros e diretorias 
+✔️ Este script deve considerar todas as opções da linha de comando
+
+
+------ backup_summary.sh (3rd)
+para cada diretoria <---- seja escrito na consola um sumário com a indicação do número de erros,
+warnings, ficheiros atualizados, ficheiros copiados e ficheiros apagados
+While backuping src: 0 Errors; 1 Warnings; 1 Updated; 2 Copied (200B); 0 deleted (0B)
+
+
+
+------ backup_check.sh (4th)
+verifica se o conteúdo dos ficheiros na diretoria de backup é igual ao conteúdo dos ficheiros correspondentes na diretoria de
+trabalho usando o comando md5sum.
+Este comando não tem de verificar se existem ficheiros novos ou de fazer qualquer cópia de ficheiros. 
+Sempre que for detetado um erro deve ser escrita uma mensagem idêntica a:
+src/text.txt bak1/text.txt differ.
+
+
+
+Copying new files and directories
+Updating modified files
+Deleting files/directories no longer present in the source
+Handling files/directories newer in the backup
+Excluding files using the -b option
+Including files matching a regular expression with the -r option
+The -c (check) mode
+Hidden files and directories
+Files with spaces and special characters in their names
+
+
+
+/test_bfiles
+├── source
+│   ├── file1.txt                # Normal file, should be copied to backup
+│   ├── file2.txt                # Normal file, already exists in backup with older timestamp
+│   ├── file3.txt                # Normal file, already exists in backup with newer timestamp
+│   ├── file with spaces.txt     # Normal file, should be copied
+│   ├── file@#$.txt              # Normal file, should be copied
+│   ├── .hidden_file             # Hidden file, should be copied to backup
+│   ├── restricted.txt           # No read permission, should log an error
+│   ├── subdir                   # Nested directory, should be ignored for this exercise
+│   │   ├── nested_file.txt
+│   └── large_file.dat           # Large file, should be copied
+├── backup
+│   ├── file2.txt                # Older file compared to source, should be updated
+│   ├── file3.txt                # Newer file compared to source, should log a warning
+│   ├── file_to_delete.txt       # Exists in backup but not in source, should be deleted
+│   ├── restricted_backup.txt    # No write permission, should log an error if deletion is attempted
+│   ├── .hidden_file_backup      # Exists in backup but not in source, should be deleted
+│   └── non_writable_dir         # Non-writable directory
+│       ├── file_inside.txt      # Cannot be modified
+└── not_a_directory              # File, not a directory, should cause an error if specified as backup
+
+
+./test_b
+├── source
+│   ├── file1.txt                       # Normal file, should be copied (excluded in -b)
+│   ├── file2.txt                       # Outdated in backup, should be updated
+│   ├── file3.txt                       # Backup is newer, should log a warning
+│   ├── file with spaces.txt            # Normal file, should be copied (file name has spaces)
+│   ├── file@#$.txt                     # Normal file, should be copied (file name has special characters)
+│   ├── .hidden_file                    # Hidden file, should be copied
+│   ├── restricted.txt                  # No read permission, should log an error
+│   ├── subdir                      
+│   │   └── subdir_file.txt             # Subdir file, should be copied
+│   │   └── subsubdir               
+│   │       └── subsubdir_file.txt      # Subsubdir file, should be copied
+│   └── large_file.dat                  # Large file, should be copied (excluded via -b)
+├── backup      
+│   ├── file2.txt                       # Outdated, should be updated
+│   ├── file3.txt                       # Newer, should log a warning
+│   ├── file_to_delete.txt              # Should be deleted
+│   ├── restricted_backup_delete.txt    # No write permission, should log an error
+│   ├── .hidden_file_backup_delete      # Should be deleted
+│   └── non_writable_dir                # Non-writable directory
+│       └── file_inside.txt             # Cannot be modified, should log an error
+├── not_a_directory                     # Simulates a non-directory backup path, should cause an error if specified as backup
+└── exclude_list.txt                    # Excludes file1.txt and large_file.dat
+
+
+
+
+
+
+
+./test_b
+├── source
+│   ├── file1.txt                       # Ficheiro normal, deve ser copiado (excluído com -b)
+│   ├── file2.txt                       # Desatualizado no backup, deve ser atualizado
+│   ├── file3.txt                       # Backup é mais recente, deve registar um aviso
+│   ├── file with spaces.txt            # Ficheiro normal, deve ser copiado (nome contém espaços)
+│   ├── file@#$.txt                     # Ficheiro normal, deve ser copiado (nome contém caracteres especiais)
+│   ├── .hidden_file                    # Ficheiro oculto, deve ser copiado
+│   ├── restricted.txt                  # Sem permissão de leitura, deve registar um erro
+│   ├── subdir                      
+│   │   └── subdir_file.txt             # Ficheiro na subdiretoria, deve ser copiado
+│   │   └── subsubdir               
+│   │       └── subsubdir_file.txt      # Ficheiro na sub-subdiretoria, deve ser copiado
+│   └── large_file.dat                  # Ficheiro grande, deve ser copiado (excluído com -b)
+├── backup      
+│   ├── file2.txt                       # Desatualizado, deve ser atualizado
+│   ├── file3.txt                       # Mais recente, deve registar um aviso
+│   ├── file_to_delete.txt              # Deve ser eliminado
+│   ├── restricted_backup_delete.txt    # Sem permissão de escrita, deve registar um erro
+│   ├── .hidden_file_backup_delete      # Deve ser eliminado
+│   └── non_writable_dir                # Diretoria sem permissão de escrita
+│       └── file_inside.txt             # Não pode ser modificado, deve registar um erro
+├── not_a_directory                     # Simula um caminho de backup inválido (não é uma diretoria), deve causar um erro se especificado como backup
+└── exclude_list.txt                    # Exclui file1.txt e large_file.dat

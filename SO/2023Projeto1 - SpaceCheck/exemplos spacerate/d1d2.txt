@@ -1,0 +1,9 @@
+SIZE NAME
+-146 sop
+-146 sop/praticas/aula3
+-146 sop/praticas
+NA sop/[restricted_access]
+0 sop/tp NEW
+0 sop/praticas/aula4
+NA sop/[restricted_access] DELETED
+0 sop/teoricas 2023 DELETED

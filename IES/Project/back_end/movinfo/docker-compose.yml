@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+    #service 1: definition of mysql database
+    db:
+      image: mysql:8.0
+      container_name: mysql-db  
+      environment:
+        - MYSQL_ROOT_PASSWORD=root
+      ports:
+        - "3000:3306"
+      restart: always
+      
+    www:
+      container_name: movinfo
+      image: maven-app:latest
+      build:
+        context: .
+        dockerfile: Dockerfile
+      ports:
+      - 8080:8080
+      depends_on:
+        - "db"
+      command: [ "./mvnw", "spring-boot:run" ]
+      environment:
+        - spring.datasource.url=jdbc:mysql://mysql:3306/movinfo
+        - spring.datasource.username=root
+        - spring.datasource.password=root
+        - spring.jpa.database-platform=org.hibernate.dialect.MySQL5InnoDBDialect
+        - spring.jpa.hibernate.ddl-auto=update

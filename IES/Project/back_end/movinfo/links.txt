@@ -1,0 +1,9 @@
+https://www.codejava.net/frameworks/spring-boot/spring-boot-security-authentication-with-jpa-hibernate-and-mysql
+
+https://forums.docker.com/t/how-to-delete-cache/5753/11
+
+https://www.youtube.com/watch?v=8L1GKGLmyUk
+
+ pip3 install passwordgenerator
+
+ pip install random-username
