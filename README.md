@@ -10,8 +10,8 @@ Fundamental algorithms and data structures implementation with complexity analys
 ### [BD - Databases](BD/)
 Database design, SQL development, and robust data management systems using relational databases and stored procedures.
 
-### [CD - Computational Design](CD/)
-Sudoku solver and computational design problems using algorithms and problem-solving techniques.
+### [CD - Distributed Computing](CD/)
+Sudoku solver and Distributed Computing problems using algorithms and problem-solving techniques.
 
 ### [IA - Artificial Intelligence](IA/)
 AI agents and reinforcement learning implementations for game playing and intelligent decision-making systems.
